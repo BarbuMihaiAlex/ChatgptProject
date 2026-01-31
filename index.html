@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinScope | Analize financiare avansate</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <nav class="nav">
+          <div class="brand">
+            <span class="logo">●</span>
+            <span>FinScope</span>
+          </div>
+          <div class="nav-links">
+            <a href="#analize">Analize</a>
+            <a href="#survey">Survey</a>
+            <a href="#cont">Cont</a>
+            <button class="ghost" id="requestBtn">Solicită analiză personalizată</button>
+          </div>
+        </nav>
+
+        <div class="hero-content">
+          <div>
+            <p class="eyebrow">Platformă pentru analize financiare avansate</p>
+            <h1>Analize clare. Decizii mai rapide.</h1>
+            <p class="subtext">
+              Organizează analizele după industrie, nivel de risc și orizont investițional. Loghează-te
+              cu Google pentru a salva analizele și a descărca rapoartele complete.
+            </p>
+            <div class="hero-actions">
+              <button class="primary" id="browseBtn">Explorează analize</button>
+              <button class="secondary" id="googleLoginBtn">Continuă cu Google</button>
+            </div>
+            <p class="note">
+              Conectarea este demonstrativă. Într-un produs real, butonul ar deschide autentificarea
+              Google OAuth.
+            </p>
+          </div>
+          <div class="hero-card">
+            <h3>Panou de portofoliu</h3>
+            <p>Perspectivă rapidă asupra trendurilor și nivelului de expunere.</p>
+            <div class="kpi-grid">
+              <div>
+                <span class="kpi-label">Randament mediu</span>
+                <span class="kpi-value">+12.4%</span>
+              </div>
+              <div>
+                <span class="kpi-label">Risc estimat</span>
+                <span class="kpi-value">Moderat</span>
+              </div>
+              <div>
+                <span class="kpi-label">Acoperire sectoare</span>
+                <span class="kpi-value">9 industrii</span>
+              </div>
+              <div>
+                <span class="kpi-label">Analize active</span>
+                <span class="kpi-value">32</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="filters" id="analize">
+          <div class="filter-header">
+            <h2>Biblioteca de analize</h2>
+            <div class="user-chip" id="userChip">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="userStatus">Neconectat</span>
+            </div>
+          </div>
+          <div class="filter-grid">
+            <label>
+              Categorie
+              <select id="categoryFilter">
+                <option value="all">Toate</option>
+              </select>
+            </label>
+            <label>
+              Risc
+              <select id="riskFilter">
+                <option value="all">Toate</option>
+                <option value="Redus">Redus</option>
+                <option value="Moderat">Moderat</option>
+                <option value="Ridicat">Ridicat</option>
+              </select>
+            </label>
+            <label>
+              Orizont
+              <select id="horizonFilter">
+                <option value="all">Toate</option>
+                <option value="Scurt">Scurt</option>
+                <option value="Mediu">Mediu</option>
+                <option value="Lung">Lung</option>
+              </select>
+            </label>
+            <label>
+              Sortare
+              <select id="sortFilter">
+                <option value="recent">Cele mai noi</option>
+                <option value="alpha">Alfabetic</option>
+                <option value="impact">Impact financiar</option>
+              </select>
+            </label>
+            <label>
+              Caută
+              <input type="search" id="searchInput" placeholder="Caută după titlu sau tag" />
+            </label>
+          </div>
+        </section>
+
+        <section class="analysis-grid" id="analysisGrid"></section>
+
+        <section class="panel" id="cont">
+          <div>
+            <h2>Analize salvate în cont</h2>
+            <p>
+              Salvează analizele relevante pentru echipa ta și descarcă-le oricând în format JSON.
+            </p>
+          </div>
+          <div class="saved-actions">
+            <button class="secondary" id="downloadBtn">Descarcă analizele salvate</button>
+            <button class="ghost" id="clearSavedBtn">Șterge selecția</button>
+          </div>
+          <div class="saved-list" id="savedList"></div>
+        </section>
+
+        <section class="panel" id="survey">
+          <div>
+            <h2>Survey rapid</h2>
+            <p>Spune-ne ce analize îți aduc cea mai mare valoare.</p>
+          </div>
+          <form class="survey-form" id="surveyForm">
+            <label>
+              Ce tip de analiză folosești cel mai des?
+              <select required>
+                <option value="">Alege o opțiune</option>
+                <option>Strategii ESG</option>
+                <option>Modelare cash-flow</option>
+                <option>Hedge & risc</option>
+                <option>Market intelligence</option>
+              </select>
+            </label>
+            <label class="radio-row">
+              <span>Primești rapoarte săptămânale?</span>
+              <div>
+                <label><input type="radio" name="rapoarte" value="da" required /> Da</label>
+                <label><input type="radio" name="rapoarte" value="nu" /> Nu</label>
+              </div>
+            </label>
+            <label>
+              Observații
+              <textarea rows="3" placeholder="Unde putem îmbunătăți?"></textarea>
+            </label>
+            <button class="primary" type="submit">Trimite răspuns</button>
+            <p class="survey-status" id="surveyStatus"></p>
+          </form>
+        </section>
+
+        <section class="panel" id="portfolio">
+          <div>
+            <h2>Distribuție portofoliu</h2>
+            <p>
+              <strong>Condiționat de autentificare:</strong> alocarea detaliată este vizibilă doar când
+              ești logat.
+            </p>
+          </div>
+          <div class="portfolio-grid">
+            <div class="pie-card">
+              <svg viewBox="0 0 200 200" class="pie">
+                <circle cx="100" cy="100" r="80" fill="#101622" />
+                <path d="M100 100 L100 20 A80 80 0 0 1 173 67 Z" fill="#4C6FFF" />
+                <path d="M100 100 L173 67 A80 80 0 0 1 162 167 Z" fill="#38E0B2" />
+                <path d="M100 100 L162 167 A80 80 0 0 1 84 179 Z" fill="#F4B740" />
+                <path d="M100 100 L84 179 A80 80 0 0 1 100 20 Z" fill="#F26D6D" />
+              </svg>
+              <div class="pie-center">
+                <h3>Alocare generală</h3>
+                <p id="allocationMessage">Autentifică-te pentru detaliile pe sectoare.</p>
+              </div>
+            </div>
+            <div class="allocation" id="allocationDetails"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <strong>FinScope</strong>
+          <p>Analize avansate pentru investitori și echipe financiare.</p>
+        </div>
+        <button class="secondary" id="requestBtnFooter">Solicită analiză personalizată</button>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
